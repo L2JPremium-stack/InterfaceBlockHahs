@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>L2JDEV Anti-Cheat - File Protection System</title>
+
+<style>
+:root {
+  --bg: #0a0612;
+  --panel: #140f1f;
+  --panel-2: #1b142a;
+  --line: #2a1f3d;
+
+  --text: #f1eaff;
+  --muted: #b7a9d6;
+
+ 
+  --accent: #7c3aed;      /* roxo principal */
+  --accent-2: #a855f7;    /* roxo claro */
+  --accent-3: #c084fc;    /* glow */
+
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+
+  --shadow: 0 20px 60px rgba(0,0,0,.55);
+  --radius: 18px;
+}
+
+body {
+  margin:0;
+background:
+  radial-gradient(circle at top left, rgba(168,85,247,.18), transparent 35%),
+  radial-gradient(circle at top right, rgba(124,58,237,.18), transparent 30%),
+  linear-gradient(180deg, #07040d 0%, #0b0714 100%);
+      color: var(--text);
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      line-height: 1.55;
+    }
+  font-family:"Segoe UI",Arial;
+  color:var(--text);
+}
+
+.wrap {
+  width:min(1100px,95%);
+  margin:auto;
+  padding:30px;
+}
+
+.hero {
+  background:linear-gradient(135deg,rgba(78,161,255,.15),rgba(125,92,255,.1));
+  border-radius:20px;
+  padding:30px;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+h1 { font-size:42px; margin:0; }
+h2 { margin-top:25px; }
+
+.box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.code {
+  background:#000;
+  padding:15px;
+  border-radius:10px;
+  color:#00ff88;
+  font-family:Consolas;
+  margin-top:10px;
+}
+
+.good { color:var(--good); }
+.bad { color:var(--bad); }
+
+ul { padding-left:20px; }
+
+.footer {
+  text-align:center;
+  margin-top:40px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<div class="hero">
+<h1>L2JDEV Anti-Cheat System</h1>
+<p>
+Sistema de proteção avançado baseado em verificação de integridade de arquivos.
+Bloqueia automaticamente qualquer modificação não autorizada no cliente.
+</p>
+</div>
+
+<div class="box">
+<h2>📌 Objetivo</h2>
+<p>
+Garantir que jogadores utilizem apenas arquivos originais ou autorizados,
+impedindo alterações na interface e modificações que possam dar vantagem indevida.
+</p>
+</div>
+
+<div class="box">
+<h2>🔐 Como o sistema funciona</h2>
+
+<ul>
+<li>O cliente calcula o <b>HASH SHA-256</b> dos arquivos protegidos</li>
+<li>Compara com os hashes definidos no <b>FileProtection.cpp</b></li>
+<li>Se houver diferença → cliente é bloqueado</li>
+</ul>
+
+<div class="code">
+if (hash != HASH_OFICIAL)
+{
+    BLOQUEAR_CLIENTE();
+}
+</div>
+
+</div>
+
+<div class="box">
+<h2>📂 Arquivos protegidos</h2>
+
+<ul>
+<li>interface.u</li>
+<li>interface.xdat</li>
+</ul>
+
+<p class="bad">
+Qualquer alteração nesses arquivos será detectada imediatamente.
+</p>
+</div>
+
+<div class="box">
+<h2>⚙️ Configuração no código (FileProtection.cpp)</h2>
+
+<p>
+Os hashes válidos devem ser definidos diretamente no código:
+</p>
+
+<div class="code">
+static const char* HASH_INTERFACE_U = "SEU_HASH_AQUI";
+static const char* HASH_INTERFACE_DAT = "SEU_HASH_AQUI";
+</div>
+
+<p>
+Esses valores são gerados usando a ferramenta <b>HashTool.bat</b>.
+</p>
+
+</div>
+
+<div class="box">
+<h2>🛠️ Ferramenta HashTool (.bat)</h2>
+
+<ul>
+<li>Executar dentro da pasta <b>SYSTEM</b></li>
+<li>Gera automaticamente o SHA-256</li>
+<li>Pode salvar em <b>hash.txt</b></li>
+</ul>
+
+<div class="code">
+HASH: FA51DD5E499B9E10F0C67089206113E5...
+</div>
+
+</div>
+
+<div class="box">
+<h2>🚨 Tipos de detecção</h2>
+
+<ul>
+<li class="good">✔ Arquivo válido (permitido)</li>
+<li class="bad">✖ Arquivo modificado (bloqueado)</li>
+<li class="bad">✖ Arquivo ausente (bloqueado)</li>
+</ul>
+
+</div>
+
+<div class="box">
+<h2>🧠 Fluxo do sistema</h2>
+
+<div class="code">
+1. Ler arquivo
+2. Gerar SHA-256
+3. Comparar com hash oficial
+4. Resultado:
+
+OK  -> Permitir jogo
+FAIL -> Bloquear cliente
+</div>
+
+</div>
+
+<div class="box">
+<h2>🔒 Segurança</h2>
+
+<ul>
+<li>Impede uso de interface editada</li>
+<li>Bloqueia cheats baseados em arquivos</li>
+<li>Garante cliente íntegro</li>
+</ul>
+
+</div>
+
+<div class="box">
+<h2>🚀 Integração</h2>
+
+<ul>
+<li>Launcher → valida antes de abrir</li>
+<li>Anti-Cheat → valida em runtime</li>
+<li>Servidor → pode recusar login</li>
+</ul>
+
+</div>
+
+<div class="box">
+<h2>⚠️ Importante</h2>
+
+<ul>
+<li>Qualquer modificação altera o hash</li>
+<li>Atualize os hashes ao alterar arquivos oficiais</li>
+<li>Distribua sempre cliente validado</li>
+</ul>
+
+</div>
+
+<div class="footer">
+L2JDEV © 2026 - Anti-Cheat Protection System
+</div>
+
+</div>
+
+</body>
+</html>
